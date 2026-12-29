@@ -13,28 +13,36 @@ NAMES = ["Amazon", "Apple", "Nvidia", "JPMorgan", "Exxon Mobil", "Coca-Cola"]
 
 
 def monthly(rows):
+    months = [r for r in rows if r["model"] == "gaussian" and r["horizon"] == "month"
+              and r["target"].startswith("2025")]
+    price_panels(months, "monthly.png")
+
+
+def price_panels(rows, filename):
     fig, axes = plt.subplots(2, 3, figsize=(9, 5))
     fig.subplots_adjust(left=.067, right=.98, bottom=.095, top=.81, wspace=.32, hspace=.45)
     for ax, ticker, label in zip(axes.flat, TICKERS, NAMES):
-        sample = [r for r in rows if r["ticker"] == ticker and r["model"] == "gaussian"
-                  and r["horizon"] == "month" and r["target"].startswith("2025")]
-        x = np.arange(1, 13)
+        sample = [r for r in rows if r["ticker"] == ticker]
+        x = np.arange(1, len(sample)+1)
         low, high, median, actual = np.array([[r[k] for k in ("p05", "p95", "median", "actual")]
                                               for r in sample]).T
         ax.fill_between(x, low, high, color=PALE, label="90% interval")
         ax.plot(x, median, ls="--", color=TEAL, lw=1.7, label="Forecast median")
         ax.plot(x, actual, "o-", color=INK, ms=3.5, lw=1.65, label="Actual close")
         ax.set_title(label, loc="left", weight="bold", fontsize=11.5, color=INK)
-        ax.set_xticks([1, 4, 7, 10, 12], ["Jan", "Apr", "Jul", "Oct", "Dec"])
+        if len(x) == 12:
+            ax.set_xticks([1, 4, 7, 10, 12], ["Jan", "Apr", "Jul", "Oct", "Dec"])
+        else:
+            ax.set_xticks([1, 4, 7, 9, 11], ["Jan", "Apr", "Jul", "Sep", "Nov"])
         ax.yaxis.set_major_locator(MaxNLocator(4))
         ax.yaxis.set_major_formatter("${x:.0f}")
         ax.tick_params(labelsize=9)
-        ax.set_xlim(.8, 12.2)
+        ax.set_xlim(.8, len(x)+.2)
         ax.grid(axis="y", color="#E2E9EB", lw=.65)
         ax.set_axisbelow(True)
     handles, labels = ax.get_legend_handles_labels()
     fig.legend(handles[::-1], labels[::-1], ncol=3, loc="upper center", frameon=False)
-    save(fig, "monthly.png")
+    save(fig, filename)
 
 
 def yearly(rows):

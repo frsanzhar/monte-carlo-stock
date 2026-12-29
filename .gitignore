@@ -4,3 +4,5 @@ tmp/
 .DS_Store
 data/daily.csv
 data/daily.tmp
+data/daily_2026.csv
+data/daily_2026.tmp

@@ -1,4 +1,4 @@
-"""Typeset both four-page research papers."""
+"""Typeset the four-page research papers."""
 import re
 from pathlib import Path
 
@@ -125,3 +125,5 @@ if __name__ == "__main__":
     render("paper.md", "stock-risk.pdf", "AMZN     /     MONTE CARLO", "Stock returns and drawdown risk")
     render("accuracy.md", "forecast-accuracy.pdf", "2020 TO 2025     /     MONTE CARLO",
            "Forecast accuracy across six US stocks")
+    render("holdout.md", "forecast-2026.pdf", "2026     /     MONTE CARLO",
+           "Forecasting six US stocks through 28 December 2026")
