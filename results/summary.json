@@ -1,0 +1,22 @@
+{
+  "seed": 314159,
+  "paths_per_model": 100000,
+  "as_of": "2017-12-29",
+  "training_returns": 1006,
+  "daily_log_mean": 0.001071500279162864,
+  "daily_log_sd": 0.018533684517118756,
+  "annualized_sd": 0.2942131206601467,
+  "held_out_sessions": 251,
+  "evaluation_end": "2018-12-28",
+  "exact_gaussian_loss_10pct_day250": 0.1013931317153419,
+  "mc_gaussian_loss_10pct_day250": 0.10098,
+  "zero_log_drift_loss_10pct_day250": 0.3595959195470792,
+  "validation_events": 3,
+  "validation_windows": 12,
+  "brier": {
+    "historical": 0.19687095889965056,
+    "gaussian": 0.194939499575,
+    "iid": 0.19929708531666665,
+    "block10": 0.19749048211666667
+  }
+}
